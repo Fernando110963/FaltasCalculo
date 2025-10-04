@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Presença</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input, button {
+      margin: 5px 0;
+      padding: 5px;
+    }
+    .box {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Controle de Presença</h2>
+
+  <!-- Cálculo por horas -->
+  <div class="box">
+    <h3>🔹 Cálculo por horas do curso</h3>
+    <label for="horas">Total de horas do curso:</label><br>
+    <input type="number" id="horas" min="1"><br>
+    <button onclick="calcularPorHoras()">Calcular</button>
+    <p id="resultadoHoras"></p>
+  </div>
+
+  <!-- Cálculo por porcentagem -->
+  <div class="box">
+    <h3>🔹 Cálculo por porcentagem de presença</h3>
+    <label for="porcentagem">Porcentagem atual de presença (%):</label><br>
+    <input type="number" id="porcentagem" min="0" max="100"><br>
+    <label for="horas2">Total de horas do curso:</label><br>
+    <input type="number" id="horas2" min="1"><br>
+    <button onclick="calcularPorPorcentagem()">Calcular</button>
+    <p id="resultadoPorcentagem"></p>
+  </div>
+
+  <script>
+    const horasPorDia = 4;
+
+    // Cálculo com base nas horas do curso
+    function calcularPorHoras() {
+      const horasCurso = parseInt(document.getElementById("horas").value);
+
+      if (isNaN(horasCurso) || horasCurso <= 0) {
+        document.getElementById("resultadoHoras").innerText = "Digite um valor válido!";
+        return;
+      }
+
+      const totalDias = Math.floor(horasCurso / horasPorDia);
+      const presencaMinima = horasCurso * 0.75;
+      const faltasMaxHoras = horasCurso - presencaMinima;
+      const faltasMaxDias = Math.floor(faltasMaxHoras / horasPorDia);
+
+      document.getElementById("resultadoHoras").innerText =
+        `Total de dias de aula: ${totalDias}\n` +
+        `Você pode faltar até ${faltasMaxDias} dias no total.`;
+    }
+
+    // Cálculo com base na porcentagem de presença
+    function calcularPorPorcentagem() {
+      const porcentagem = parseFloat(document.getElementById("porcentagem").value);
+      const horasCurso = parseInt(document.getElementById("horas2").value);
+
+      if (isNaN(porcentagem) || porcentagem < 0 || porcentagem > 100 || isNaN(horasCurso) || horasCurso <= 0) {
+        document.getElementById("resultadoPorcentagem").innerText = "Digite valores válidos!";
+        return;
+      }
+
+      const totalDias = Math.floor(horasCurso / horasPorDia);
+      const horasAtuais = (porcentagem / 100) * horasCurso;
+
+      const presencaMinima = horasCurso * 0.75;
+      const faltasRestantesHoras = horasAtuais - presencaMinima;
+
+      let resultado;
+      if (faltasRestantesHoras >= 0) {
+        const faltasRestantesDias = Math.floor(faltasRestantesHoras / horasPorDia);
+        resultado = `Você já tem ${porcentagem}% de presença.\n` +
+                    `Ainda pode faltar até ${faltasRestantesDias} dias.`;
+      } else {
+        resultado = `Você já está abaixo dos 75% mínimos de presença!`;
+      }
+
+      document.getElementById("resultadoPorcentagem").innerText = resultado;
+    }
+  </script>
+</body>
+</html>
+s
